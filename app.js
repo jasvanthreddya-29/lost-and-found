@@ -14,6 +14,9 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 function createApp() {
   const app = express();
 
+  // Required behind reverse proxies (Render, Railway, etc.) for express-rate-limit
+  app.set('trust proxy', 1);
+
   // Security headers (allow inline SVG/images from same origin and external HTTPS image URLs)
   app.use(
     helmet({

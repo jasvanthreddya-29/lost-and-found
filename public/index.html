@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Lost and Found Portal | Sai University</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <h1>Reuniting Sai University Students with Lost Belongings</h1>
+            <p>
+              Search recently reported lost and found items across campus buildings, submit verified ownership claims, and track recovery updates in real time.
+            </p>
+            <div class="hero-actions">
+              <a href="/report.html?type=lost" class="btn btn-accent">Report a Lost Item</a>
+              <a href="/report.html?type=found" class="btn btn-outline-light">Report a Found Item</a>
+            </div>
+          </div>
+          <div class="hero-stats" aria-label="Portal Summary">
+            <div class="hero-stat-card">
+              <strong id="stat-lost">--</strong>
+              <span>Open Lost</span>
+            </div>
+            <div class="hero-stat-card">
+              <strong id="stat-found">--</strong>
+              <span>Open Found</span>
+            </div>
+            <div class="hero-stat-card">
+              <strong id="stat-resolved">--</strong>
+              <span>Recovered</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="card filter-panel" aria-label="Search and Filters">
+          <form id="filter-form" class="filter-grid">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="search-input">Search Keyword</label>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search title, description, spot..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="type-filter">Listing Type</label>
+              <select id="type-filter">
+                <option value="">All Types</option>
+                <option value="lost">Lost</option>
+                <option value="found">Found</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="category-filter">Category</label>
+              <select id="category-filter">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="building-filter">Campus Building</label>
+              <select id="building-filter">
+                <option value="">All Buildings</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="status-filter">Status</label>
+              <select id="status-filter">
+                <option value="">All Statuses</option>
+                <option value="open">Open</option>
+                <option value="claimed">Claimed</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="sort-filter">Sort by Date</label>
+              <select id="sort-filter">
+                <option value="newest">Recently Reported</option>
+                <option value="oldest">Oldest Reported</option>
+                <option value="incident_newest">Incident Date (Newest)</option>
+                <option value="incident_oldest">Incident Date (Oldest)</option>
+              </select>
+            </div>
+          </form>
+          <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.75rem;">
+            <button type="button" class="btn btn-outline btn-sm" id="reset-filters-btn">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="results-header">
+            <div>
+              <h2 style="margin:0;">Recent Campus Listings</h2>
+              <p id="results-count" class="field-hint" style="margin:0.15rem 0 0;">Loading items...</p>
+            </div>
+          </div>
+
+          <div id="items-grid" class="items-grid"></div>
+          <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Sai University &bull; School of Computing and Data Science</span>
+        <span>Campus Lost and Found Portal &copy; 2026</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/home.js"></script>
+  </body>
+</html>

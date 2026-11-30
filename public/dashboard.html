@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard | Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main class="section">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
+          <div>
+            <h1 style="margin:0;">My Dashboard</h1>
+            <p id="welcome-subtitle" class="field-hint" style="margin:0.2rem 0 0;">Manage your listings, claims, and notifications.</p>
+          </div>
+          <a href="/report.html" class="btn btn-accent">+ Report New Item</a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">My Reported Items</div>
+            <div class="stat-value" id="dash-items-count">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Claims Received</div>
+            <div class="stat-value" id="dash-received-count">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">My Submitted Claims</div>
+            <div class="stat-value" id="dash-claims-count">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Unread Alerts</div>
+            <div class="stat-value" id="dash-notif-count">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="items">My Listings</button>
+            <button type="button" class="tab-btn" data-tab="received">Incoming Claims</button>
+            <button type="button" class="tab-btn" data-tab="claims">My Submitted Claims</button>
+            <button type="button" class="tab-btn" data-tab="notifications">Notifications</button>
+            <button type="button" class="tab-btn" data-tab="profile">Profile</button>
+          </div>
+
+          <div id="tab-items" class="tab-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Type</th>
+                    <th>Building</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Claims</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="my-items-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-received" class="tab-panel" hidden>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Claimant</th>
+                    <th>Proof &amp; Message</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="received-claims-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-claims" class="tab-panel" hidden>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Location</th>
+                    <th>Your Message</th>
+                    <th>Status</th>
+                    <th>Reviewer Note</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="my-claims-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-notifications" class="tab-panel" hidden>
+            <div style="display:flex;justify-content:flex-end;margin-bottom:0.75rem;">
+              <button type="button" class="btn btn-outline btn-sm" id="dash-mark-all-read">Mark All Read</button>
+            </div>
+            <div id="my-notifications-list"></div>
+          </div>
+
+          <div id="tab-profile" class="tab-panel" hidden>
+            <form id="profile-form" style="max-width:540px;">
+              <div class="form-group">
+                <label for="prof-name">Full Name</label>
+                <input type="text" id="prof-name" required minlength="2" />
+              </div>
+              <div class="form-group">
+                <label for="prof-email">Email</label>
+                <input type="email" id="prof-email" disabled />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="prof-studentId">Student / Staff ID</label>
+                  <input type="text" id="prof-studentId" />
+                </div>
+                <div class="form-group">
+                  <label for="prof-department">Department</label>
+                  <input type="text" id="prof-department" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prof-phone">Phone</label>
+                <input type="tel" id="prof-phone" />
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Sai University &bull; School of Computing and Data Science</span>
+        <span>Campus Lost and Found Portal &copy; 2026</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/dashboard.js"></script>
+  </body>
+</html>

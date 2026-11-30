@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Campus Lost and Found Portal - Full-stack web application using HTML5, CSS3, ES6+, Node.js, Express.js, and MongoDB",
   "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",

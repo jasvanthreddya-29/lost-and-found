@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main class="section">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
+          <div>
+            <h1 style="margin:0;">Admin Moderation &amp; Analytics</h1>
+            <p class="field-hint" style="margin:0.2rem 0 0;">Monitor campus listings, approve/reject claims, and inspect recovery analytics.</p>
+          </div>
+          <a href="/report.html" class="btn btn-accent">+ Create Listing</a>
+        </div>
+
+        <section id="admin-stats-grid" class="stats-grid" aria-label="Portal Statistics"></section>
+
+        <section class="charts-grid" aria-label="Dashboard Charts">
+          <div class="card">
+            <h2 style="margin-top:0;font-size:1.05rem;">Items by Category</h2>
+            <div id="category-chart"></div>
+          </div>
+          <div class="card">
+            <h2 style="margin-top:0;font-size:1.05rem;">Items by Campus Building</h2>
+            <div id="building-chart"></div>
+          </div>
+          <div class="card">
+            <h2 style="margin-top:0;font-size:1.05rem;">Listing Status Breakdown</h2>
+            <div id="status-chart"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="listings">Manage Listings</button>
+            <button type="button" class="tab-btn" data-tab="claims">Manage Claims</button>
+            <button type="button" class="tab-btn" data-tab="users">Users</button>
+          </div>
+
+          <div id="tab-listings" class="tab-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Building</th>
+                    <th>Reporter</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-items-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-claims" class="tab-panel" hidden>
+            <div style="display:flex;justify-content:flex-end;margin-bottom:0.75rem;">
+              <select id="admin-claim-status-filter" style="max-width:220px;">
+                <option value="">All Claim Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="withdrawn">Withdrawn</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Claimant</th>
+                    <th>Claim &amp; Proof</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-claims-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-users" class="tab-panel" hidden>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Student / Staff ID</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Sai University &bull; School of Computing and Data Science</span>
+        <span>Campus Lost and Found Portal &copy; 2026</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

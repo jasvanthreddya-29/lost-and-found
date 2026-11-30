@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Item | Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main class="section">
+      <div class="container" style="max-width:780px;">
+        <div class="card">
+          <h1 id="page-heading" style="margin-top:0;">Report Lost or Found Item</h1>
+          <p class="field-hint" style="margin-bottom:1.25rem;">
+            Provide accurate details so the rightful owner or finder can identify the item quickly.
+          </p>
+
+          <div id="duplicate-alert" class="alert alert-warning" hidden></div>
+          <div id="report-error" class="alert alert-danger" hidden></div>
+
+          <form id="report-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="type">Report Type *</label>
+                <select id="type" name="type" required>
+                  <option value="lost">Lost Item (I lost this)</option>
+                  <option value="found">Found Item (I found this)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="category">Category *</label>
+                <select id="category" name="category" required>
+                  <option value="">Select category</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="title">Item Name / Title *</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                required
+                minlength="3"
+                maxlength="120"
+                placeholder="e.g., Black Sony Wireless Headphones"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="building">Campus Building *</label>
+                <select id="building" name="building" required>
+                  <option value="">Select campus building</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="location">Specific Spot / Room *</label>
+                <input
+                  type="text"
+                  id="location"
+                  name="location"
+                  required
+                  maxlength="200"
+                  placeholder="e.g., Room A-302, 3rd Floor"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="incidentDate">Date Lost or Found *</label>
+                <input type="date" id="incidentDate" name="incidentDate" required />
+              </div>
+              <div class="form-group">
+                <label for="contactNote">Drop-off / Contact Note (Optional)</label>
+                <input
+                  type="text"
+                  id="contactNote"
+                  name="contactNote"
+                  maxlength="250"
+                  placeholder="e.g., Submitted to Security Desk at Gate 1"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Detailed Description *</label>
+              <textarea
+                id="description"
+                name="description"
+                rows="4"
+                required
+                minlength="10"
+                maxlength="1500"
+                placeholder="Describe color, brand, unique marks, stickers, or contents (keep sensitive serial numbers private for claim verification)."
+              ></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="imageFile">Upload Photo (Optional, max 3 MB)</label>
+                <input type="file" id="imageFile" name="image" accept="image/jpeg,image/png,image/webp,image/gif" />
+              </div>
+              <div class="form-group">
+                <label for="imageUrl">Or Image URL (Optional)</label>
+                <input type="url" id="imageUrl" name="imageUrl" placeholder="https://example.com/item.jpg" />
+              </div>
+            </div>
+
+            <div id="image-preview" style="margin-bottom:1rem;" hidden>
+              <p class="field-hint" style="margin:0 0 0.35rem;">Image Preview:</p>
+              <img id="preview-img" alt="Selected item preview" style="max-height:200px;border-radius:8px;border:1px solid var(--border);" />
+            </div>
+
+            <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+              <a href="/index.html" class="btn btn-outline">Cancel</a>
+              <button type="submit" class="btn btn-primary" id="report-submit-btn">Submit Report</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Sai University &bull; School of Computing and Data Science</span>
+        <span>Campus Lost and Found Portal &copy; 2026</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/js/report.js"></script>
+  </body>
+</html>

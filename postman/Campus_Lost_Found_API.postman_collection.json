@@ -1,0 +1,318 @@
+{
+  "info": {
+    "name": "Campus Lost and Found Portal API",
+    "_postman_id": "a7f14b28-88c1-4d09-9d6a-202611300001",
+    "description": "Postman test collection covering authentication, CRUD item operations, filtering/sorting, claim workflow, error handling, and role-based authorization (12 test cases).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "studentToken", "value": "" },
+    { "key": "secondStudentToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "createdItemId", "value": "" },
+    { "key": "createdClaimId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Service is healthy', () => pm.expect(pm.response.json().success).to.eql(true));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "2. Register New Student (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Registration returns 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test('JWT token is returned', () => pm.expect(json.token).to.be.a('string'));",
+              "pm.collectionVariables.set('secondStudentToken', json.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Tester\",\n  \"email\": \"postman.tester+{{$timestamp}}@saiuniversity.edu.in\",\n  \"studentId\": \"SU2026CS999\",\n  \"department\": \"Computer Science\",\n  \"password\": \"TestPass@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "3. Login Seeded Student (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login succeeds with 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.expect(json.user.role).to.eql('user');",
+              "pm.collectionVariables.set('studentToken', json.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav.sharma@saiuniversity.edu.in\",\n  \"password\": \"StudentPassword@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "4. Unauthorized Item Creation (401 Unauthorized)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Unauthenticated request returns 401', () => pm.response.to.have.status(401));",
+              "pm.test('Success flag is false', () => pm.expect(pm.response.json().success).to.eql(false));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Unauthenticated Item\"\n}"
+        },
+        "url": "{{baseUrl}}/items"
+      }
+    },
+    {
+      "name": "5. Invalid Input Item Creation (400 Bad Request)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Missing required fields returns 400', () => pm.response.to.have.status(400));",
+              "pm.test('Error message present', () => pm.expect(pm.response.json().message).to.be.a('string'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Incomplete\",\n  \"type\": \"lost\"\n}"
+        },
+        "url": "{{baseUrl}}/items"
+      }
+    },
+    {
+      "name": "6. Create Lost Item Report (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Item created with 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.expect(json.data._id).to.be.a('string');",
+              "pm.collectionVariables.set('createdItemId', json.data._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Blue Contigo Insulated Water Bottle\",\n  \"type\": \"lost\",\n  \"category\": \"Other\",\n  \"description\": \"Matte blue stainless steel bottle with a Sai University hackathon sticker near the base.\",\n  \"building\": \"Central Library\",\n  \"location\": \"3rd Floor Reading Carrel #8\",\n  \"incidentDate\": \"2026-11-28\",\n  \"contactNote\": \"Please notify via portal or drop at Library Desk.\"\n}"
+        },
+        "url": "{{baseUrl}}/items"
+      }
+    },
+    {
+      "name": "7. Retrieve Items with Building Filter & Date Sort (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Item retrieval returns 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.expect(json.data).to.be.an('array');",
+              "pm.expect(json.pagination).to.have.property('total');"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items?building=Central+Library&sort=incident_newest&limit=10"
+      }
+    },
+    {
+      "name": "8. Update Item Listing (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Item update returns 200', () => pm.response.to.have.status(200));",
+              "pm.expect(pm.response.json().data.location).to.include('Carrel #9');"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"location\": \"3rd Floor Reading Carrel #9\"\n}"
+        },
+        "url": "{{baseUrl}}/items/{{createdItemId}}"
+      }
+    },
+    {
+      "name": "9. Submit Claim on Item (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Claim submission returns 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.expect(json.data.status).to.eql('pending');",
+              "pm.collectionVariables.set('createdClaimId', json.data._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{secondStudentToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemId\": \"{{createdItemId}}\",\n  \"message\": \"I found this blue Contigo bottle near Carrel #9 and handed it to the library desk.\",\n  \"proofDetails\": \"Has a silver hackathon sticker near the bottom rim.\",\n  \"contactInfo\": \"postman.tester@saiuniversity.edu.in\"\n}"
+        },
+        "url": "{{baseUrl}}/claims"
+      }
+    },
+    {
+      "name": "10. Student Accessing Admin Stats (403 Forbidden)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Regular user blocked from admin endpoint (403)', () => pm.response.to.have.status(403));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+        "url": "{{baseUrl}}/admin/stats"
+      }
+    },
+    {
+      "name": "11. Login Admin & Approve Claim (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Admin login succeeds (200)', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.expect(json.user.role).to.eql('admin');",
+              "pm.collectionVariables.set('adminToken', json.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@saiuniversity.edu.in\",\n  \"password\": \"AdminPassword@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "12. Admin Approves Claim & Views Stats (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Claim approval returns 200', () => pm.response.to.have.status(200));",
+              "pm.expect(pm.response.json().data.status).to.eql('approved');"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"approved\",\n  \"reviewNote\": \"Verified by Campus Admin during Postman test.\"\n}"
+        },
+        "url": "{{baseUrl}}/claims/{{createdClaimId}}/status"
+      }
+    }
+  ]
+}
